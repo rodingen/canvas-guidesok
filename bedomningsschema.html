@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Bedömningsschema | Canvas Guidesök</title>
+
+<meta name="description"
+content="Sökbar Canvas-guide från Umeå universitet.">
+
+<meta name="robots" content="noindex, follow">
+
+<link rel="canonical" href="https://www.canvas.umu.se/courses/35/pages/bedomningsschema">
+
+</head>
+
+<body>
+
+<main data-pagefind-body>
+
+<h1>Bedömningsschema</h1>
+
+<article>
+<p>Om du vill använda bokstavsomdömen i Canvas behöver du använda ett bedömningsschema. Canvas standard för omdömesskalor är den amerikanska omdömesskalan A-F.  Umeå universitet har lagt till ytterligare tre omdömesskalor som utgår från den två- och tregradiga betygsskalorna G-U, VG-U samt den fyrgradiga betygsskalan 5-U. Dessa omdömesskalor har fasta procentsatser för hur många poäng som skall krävas för ett visst omdöme*.</p>
+<p>* Här används ordet <em>omdömesskala</em> för vad som visas i Canvas kopplat till uppgifter som utförs och ordet <em>betygsskala</em> för vad som står i kursplaner och vad som visas i Ladok.</p>
+<p><img alt="Omdömesskalor UmU" data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/files/2258935" data-api-returntype="File" height="557" loading="lazy" src="https://www.canvas.umu.se/courses/35/files/2258935/preview?verifier=70u0mVvkd8g7Qdjd8Uvc60MH27QjEcJZqGC37QuS" width="640"/></p>
+<p>Figur 1. De bedömningsscheman som erbjuds i Canvas.</p>
+<p>Om du inte vill använda någon av dessa omdömesskalor, eller om procentintervallen inte passar, kan du skapa egna bedömningsscheman. Det du behöver vara uppmärksam på är att den omdömesskala som du skapar i Canvas och som uttrycker slutresultat på kurs- eller moment, måste vara identisk med den betygsskala som finns i Ladok. Det är en förutsättning för att resultatet ska gå att föra över från Canvas till Ladok med hjälp av funktionen <a data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/pages/resultat-till-ladok" data-api-returntype="Page" href="https://www.canvas.umu.se/courses/35/pages/resultat-till-ladok" title="Resultat till Ladok">Resultat till Ladok</a>, annars måste resultat rapporteras manuellt i ladok.</p>
+<h2>Hur fungerar ett bedömningsschema?</h2>
+<p>Ett bedömningsschema innehåller ett antal bokstavsomdömen (t.ex. U, G, VG) som sedan tilldelas en viss procent av antal poäng dividerat med antal möjliga poäng för en uppgift. </p>
+<p><em>Exempel:</em><br/>Uppgift med maximalt 10 poäng och omdömesskala U-VG:</p>
+<p>Bedömningsschema 10 poäng<br/>100 %  -  80 % VG<br/>&lt;80 %    -  50 %    G<br/>&lt;50 %    -    0 %    U</p>
+<p>Om en student får 7poäng av maximalt 10 poäng, innebär det ett resultat på 70 % ( 7/10). Utifrån bedömningsschemat och de procentgränser som är satta, beräknas bokstavsomdömet till ett G.</p>
+<p>En beräkning görs också åt andra hållet: Skriver läraren in ett G, motsvarar det i det här bedömningsschemat automatiskt 7,9 poäng. Canvas multiplicerar den övre procentgränsen för omdömet G (&lt;80 % = 79 %) med maximal poäng (10 poäng): </p>
+<p><code style="color: black;">0,79 * 10 = 7,9 poäng. </code></p>
+<p>Canvas vill alltid använda poäng för att enkelt räkna ut kvoten poäng/maximal poäng och med hjälp av procentsatsen visa rätt bokstavsomdöme. <br/>Det går att sätta 0 poäng på uppgifter och enbart skriva in bokstavsomdömen. Men att sätta 0 poäng på uppgifterna har några nackdelar:</p>
+<ul>
+<li>Det går inte att exportera ut studenternas resultat som en csv-fil från Omdömen. Det kommer att vara tomt i kolumnerna för uppgifterna.</li>
+<li>Det kan vara förvirrande för studenter att både se att de har G på en uppgift och samtidigt 0 poäng.</li>
+<li>Lärarna måste komma ihåg att alltid skriva in bokstäver och inte av misstag skriva in poäng.</li>
+</ul>
+<p>Om uppgiften är poängsatt (högre än 0 poäng) kommer studenten att se både poäng och bokstavsbetyg för uppgiften på sidan Uppgifter och på sidan Omdömen.</p>
+<p><img alt="Omdöme i uppgifter" data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/files/2259050" data-api-returntype="File" height="77" loading="lazy" src="https://www.canvas.umu.se/courses/35/files/2259050/preview?verifier=LrBxUBIPefMB1IUNgoDJrwM2qZbMcRbH02nsQf01" width="452"/><br/>Figur 2. Studenten ser poäng och bokstavsomdöme i uppgifter.</p>
+<p>Är uppgiftens poäng satt till 0 poäng, kommer studenten enbart att se bokstavsomdömen på sidan Uppgifter, men kommer att se både bokstavsomdöme och poäng (0) på sidan Omdöme. </p>
+<p><img alt="Omdöme 0 poäng, men G i bokstavsomdöme" data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/files/2259055" data-api-returntype="File" height="93" loading="lazy" src="https://www.canvas.umu.se/courses/35/files/2259055/preview?verifier=dC9ollGKEitIoveLQMJGl5FaGHiEaUCKx5yWTMBZ" width="640"/></p>
+<p>Figur 3. Poäng visas alltid i Omdömen för studenter.</p>
+<p>Eftersom studenter kommer att se både bokstavsomdömen och poäng, kommer exemplen i den här guiden att sätta poäng på uppgifterna.</p>
+<h2>Omdömen</h2>
+<p>Om bedömningsschema är aktiverat visas bokstavsomdöme på sidan Uppgifter för både studenter och lärare. Men bokstavsomdömet visas också på sidan Omdömen. I omdömen visas samtliga uppgifter i kursen. Varje uppgift har en kolumn och läraren kan välja att visa en students resultat som poäng, procent eller bokstavsomdöme (om bokstavsomdömen är aktiverat) för den uppgiften. </p>
+<p><br/>Förutom de enskilda uppgifterna finns det också kolumner för uppgiftsgrupper. När man skapar uppgifter tillhör de en uppgiftsgrupp. Läraren kan skapa flera uppgiftsgrupper och sortera in kursens uppgifter i någon av uppgiftsgrupperna. I Omdömen och i kolumnen för uppgiftsgrupper visas snittresultatet på de uppgifter som ingår i uppgiftsgruppen. Uppgiftsgrupperna visar alltid procent (antal poäng dividerat på antal möjliga poäng för de uppgifter som ligger i respektive uppgiftsgrupp). I exemplet nedan finns det tre uppgiftsgrupper: Assignments, Quiz och Discussions. </p>
+<p><img alt="Uppgiftsgrupper och summa" data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/files/2259066" data-api-returntype="File" height="215" loading="lazy" src="https://www.canvas.umu.se/courses/35/files/2259066/preview?verifier=pRJc69YDxHOGEkY1EpXQIDug4nfqfedQccaOMNNg" width="640"/></p>
+<p>Figur 4. Omdömen, tre omdömesgrupper och kolumnen summa</p>
+<p>Slutligen finns det en kolumn som heter Summa. Kolumnen Summa visar studentens resultat i procent eller poäng. Om bokstavsomdömen är aktiverat i kursens inställningar (ställs in i kursens inställningar under rubriken Bedömningsschema) visas också ett summerat bokstavsomdöme för hela kursen.</p>
+<p>Ett problem med den automatiska summeringen är att snittvärdet på en students alla inlämningar inte tar hänsyn till ett eventuellt U på en enskild uppgift. Om utgångspunkten är att de examinerande uppgifterna prövar förväntade studieresultat, kan ett U på en enskild uppgift innebära att studenten inte ska vara godkänd på kursen eller momentet.</p>
+<p>Kolumnen summa räknas ut automatiskt (antal poäng för samtliga uppgifter dividerat på antal maximala poäng för samtliga uppgifter). I exemplet nedan visas ett exempel där studenten får ett G under summa, trots att studenten fått ett U på en av uppgifterna.</p>
+<p><em>Exempel:</em><br/>Bedömningsschema:<br/>U  = 0 – 50 %<br/>G = 51 – 80 %<br/>VG = 81 – 100 %</p>
+<table border="1" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td width="151">
+<p><strong>Uppgift 1</strong></p>
+</td>
+<td width="151">
+<p><strong>Uppgift 2</strong></p>
+</td>
+<td width="151">
+<p><strong>Uppgift 3</strong></p>
+</td>
+<td width="151">
+<p><strong>Summa/Total</strong></p>
+</td>
+</tr>
+<tr>
+<td width="151">
+<p>6/10 = G</p>
+</td>
+<td width="151">
+<p>7/10 = G</p>
+</td>
+<td width="151">
+<p>4/10 = U</p>
+</td>
+<td width="151">
+<p>17/30 = G</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>I det här exemplet får studenten ett G baserat på procentsatsen 60 %, trots att studenten är underkänd på en av uppgifterna.<br/>Om studenten får ett G i kolumnen summa, trots ett U på en av uppgifterna, finns en risk för missförstånd. Studenten kan uppfattar detta G som ett slutbetyg på kursen, även om så inte är fallet.</p>
+<p>En praktisk lösning på problemet med autosummering är att stänga av visningen av kolumnen Summa i Omdömen. Stängs den funktionen av, kommer studenter fortfarande att se resultat på enskilda uppgifter, men inte se autosummeringen för hela kursen. När visning av kolumnen summa stängs av, kommer inte heller någon information att visas i kolumnen för uppgiftsgrupperna. I stället visas ett överkryssat öga vid uppgiftsgrupperna för studenterna (lärare ser fortfarande både summa och uppgiftsgrupper i sin vy).</p>
+<p>Visning av summa stängs av i inställningarna för kursen. Klicka på ”fler alternativ” på sidan Inställningar och välj ” Dölj slutpoäng i studentens bedömningssammanfattning” (<a data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/pages/dolj-totalt-omdome-slutbetyg-och-medelvarde-for-studenter" data-api-returntype="Page" href="https://www.canvas.umu.se/courses/35/pages/dolj-totalt-omdome-slutbetyg-och-medelvarde-for-studenter" title="Dölj totalt omdöme (slutbetyg) och medelvärde för studenter">Se guide för hur du döljer kolumnen Summa</a>).</p>
+<h2>Skapa ett eget bedömningsschema</h2>
+<p>Som tidigare nämnts så erbjuder Canvas ett antal bedömningsscheman som standard. Men det kan finnas anledning att skapa egna bedömningsscheman. En anledning kan vara att man vill använda en annan omdömesskala. En annan anledning kan vara att man vill justera procentsatserna i bedömningsschemat.</p>
+<p>I dessa två exempel skapas bedömningsscheman med bokstavsomdömen U-G och U-VG, där syftet med de nya bedömningsschemana är att ändra procentsatserna för att fungera med en enkel poängsättning. </p>
+<p>Varje bokstavsomdöme kommer att motsvara ett antal poäng (även om poäng inte är relevant för uppgiften). Anledningen att poäng kopplas till bokstavsomdömen är rent teknisk: För att räkna ut ett bokstavsomdöme behöver Canvas utföra beräkningen <em>antal poäng dividerat på antal möjliga poäng</em> för den enskilda uppgiften.</p>
+<p>Det är som tidigare sagts möjligt att sätta 0 poäng på en uppgift, men då fungerar till exempel inte export av betyg. Dessutom ser studenter både bokstavsomdöme och poäng, och då kan det vara förvirrande för en student att se resultatet 0 poäng, men samtidigt få G på uppgiften.</p>
+<p>Därför rekommenderar vi följande bokstavsomdömen och poäng på en uppgift:</p>
+<ul>
+<li>U = 0p</li>
+<li>G = 1p</li>
+<li>VG = 2p</li>
+</ul>
+<p>Du är fri att utforma och anpassa ditt bedömningsschema efter just dina förutsättningar. Har du andra behov, kan du välja en annan omdömesskala eller andra procentsatser.</p>
+<div class="content-box" style="background-color: #f1efe4; color: #000; padding: 10px 30px 20px 30px;"><strong>Viktigt!</strong>
+<ul>
+<li>Som lärare behöver du förklara för studenterna att poängen enbart är en teknikalitet och att det är bokstavsomdömet som gäller.</li>
+<li>Har du valt bedömningsschemat U-G sätter du 1 poäng i uppgiftens inställningar.</li>
+<li>Har du valt bedömningsschemat U-VG sätter du 2 poäng i uppgiftens inställningar.</li>
+<li>Det är viktigt att informera studenterna om att slutbetyg på kurs/moment alltid återfinns i Ladok.</li>
+</ul>
+</div>
+<p>Fördelen med det här bedömningsschemat är att det inte spelar någon roll om du skriver in siffror eller bokstäver i Speedgrader/Omdömen. Studenten kommer att se bokstavsomdömet och hela poäng (så länge du ställt in att bokstavsomdömen ska användas i uppgiftens inställningar). Väljer du att visa omdöme som poäng i Omdömen (lärarens vy) så visas poängen som heltalen 0, 1 eller 2 poäng. Väljer du att visa bokstavsomdömen ser du U, G eller VG.</p>
+<p>Så här skapar du ditt bedömningsschema:</p>
+<ol style="list-style-type: decimal;">
+<li>Gå till inställningar för kursen och kryssa i rutan Bedömningsschema.</li>
+<li>Klicka på ”hantera bedömningsscheman”.</li>
+<li>Klicka på knappen ”Lägg till bedömningsschema”</li>
+<li>Ge bedömningsschemat ett namn</li>
+<li>Klicka bort de betygsnivåer du inte behöver (kryss till höger om varje rad)</li>
+<li>Fyll i procentspannen och Tryck på Spara (se exempel nedan).</li>
+</ol>
+<p> </p>
+<h3>Bedömningsschema U, G, VG (0, 1 och 2 poäng)</h3>
+<p>Namn            Range           </p>
+<p>VG                 100 %            till 51 %</p>
+<p>G                   &lt; 51 %           till 1 %</p>
+<p>U                   &lt; 1%              till 0 %</p>
+<p><img alt="Bedömningsschema VG-U" data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/files/2259106" data-api-returntype="File" height="251" loading="lazy" src="https://www.canvas.umu.se/courses/35/files/2259106/preview?verifier=WYXcpWzuwo0G4PHDWTU153TmTkEoVQUZVaxkl85V" width="640"/></p>
+<p>Figur 5. Omdömesschema VG-U</p>
+<p> </p>
+<h3>Bedömningsschema U, G (0 och 1 poäng)</h3>
+<p>Namn            Range           </p>
+<p>G                   100 %           till 51 %</p>
+<p>U                   &lt; 51%              till 0 %</p>
+<p> </p>
+<p><img alt="Bedömningsschema G-U" data-api-endpoint="https://www.canvas.umu.se/api/v1/courses/35/files/2259110" data-api-returntype="File" height="215" loading="lazy" src="https://www.canvas.umu.se/courses/35/files/2259110/preview?verifier=8Gn1zv7DifglRdWUTODHQu0oHi44mTIov5uY42n2" width="640"/></p>
+<p>Figur 6. Omdömesschema G-U </p>
+<p>Gå sedan tillbaka till Inställningar för kursen och välj det nya bedömningsschemat:</p>
+<ol style="list-style-type: decimal;">
+<li>Klicka på ”visa bedömningsschema”.</li>
+<li>Klicka på ”Välj ett annat schema”</li>
+<li>Välj det schema du nyss skapade. Tryck på knappen ”Använd det här bedömningsschemat”.</li>
+</ol>
+<p>När du skapar en ny uppgift kommer det nya bedömningsschemat att vara förvalt.</p>
+<h2>Verifiera att bedömningsschemat fungerar</h2>
+<p>För att verifiera att bedömningsschemat fungerar, kan du gå till kursens startsida och trycka på ”Studentens vy” uppe till höger. När du gjort det skapas en test-student i kursen. Stäng av studentvyn och gå sedan till Omdömen. Du ska nu ha en teststudent i din deltagarlista.</p>
+<p>Om du har skapat en uppgift med bokstavsomdöme kan du nu testa att skriva in ett bokstavsomdöme eller en siffra på någon av uppgifterna för teststudenten . Skriver du in siffran  och trycker på retur kommer Canvas att automatiskt ändra siffran till motsvarande bokstavsomdöme, under förutsättning att du valt att visa omdömen som bokstavsomdöme i uppgiftens inställningar.</p>
+<h2>Ägarskap och kopiering av kurs</h2>
+<p>Det nya bedömningsschemat tillhör kursen och "ägs" inte av en enskild användare. Det innebär att bedömningsschemat kan användas av andra lärare på kursen. Bedömningsschemat kommer att följa med vid kurskopiering.</p>
+</article>
+
+</main>
+
+<footer>
+<p>
+Originalguide:
+<a href="https://www.canvas.umu.se/courses/35/pages/bedomningsschema">
+Bedömningsschema
+</a>
+</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="sv">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas Guidesök | Umeå universitet</title>
+  <meta name="description" content="Sök bland offentliga Canvas-guider för lärare vid Umeå universitet.">
+  <style>
+    :root { font-family: system-ui,-apple-system,"Segoe UI",sans-serif; color:#172b34; background:#f5f8f9; color-scheme:light; }
+    * { box-sizing:border-box; }
+    body { margin:0; line-height:1.55; }
+    .skip { position:absolute; left:12px; top:-100px; z-index:20; padding:12px; background:white; color:#003f55; }
+    .skip:focus { top:12px; }
+    .wrap { max-width:900px; margin:auto; padding-inline:24px; }
+    header { background:linear-gradient(120deg,#103d45,#135c5a); color:#fff; padding:62px 0 72px; }
+    .eyebrow { margin:0 0 10px; color:#c2e8df; font-size:.85rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+    h1 { font-size:clamp(2.3rem,6vw,3.8rem); line-height:1.1; letter-spacing:-.035em; margin:0 0 16px; }
+    .intro { max-width:660px; font-size:1.13rem; color:#e1f2ee; margin:0 0 28px; }
+    .searchbox { position:relative; }
+    .search-row { display:flex; background:#fff; border:2px solid #fff; border-radius:13px; padding:6px; box-shadow:0 12px 35px #071e2444; gap:6px; }
+    .search-row:focus-within { outline:3px solid #ffd65c; outline-offset:3px; }
+    #query { flex:1; min-width:0; padding:13px 16px; font:inherit; font-size:1.1rem; border:0; outline:0; background:white; color:#172b34; }
+    #submit { padding:12px 26px; background:#f4c64e; color:#192f35; border:0; border-radius:8px; font:inherit; font-weight:750; cursor:pointer; }
+    #submit:hover { background:#ffdc7b; }
+    .suggestions { position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:5; background:#fff; color:#172b34; border-radius:12px; box-shadow:0 16px 40px #001f2a44; overflow:hidden; border:1px solid #cad9df; }
+    .suggestions[hidden] { display:none; }
+    .suggestion-heading { margin:0; padding:12px 18px 6px; font-size:.8rem; font-weight:750; color:#536b74; }
+    #suggestion-list { list-style:none; padding:0 6px 7px; margin:0; }
+    #suggestion-list button { display:block; text-align:left; width:100%; border:0; background:transparent; color:#173d4b; padding:11px 13px; font:inherit; border-radius:7px; cursor:pointer; }
+    #suggestion-list button:hover, #suggestion-list button[aria-selected="true"] { background:#e8f4f3; }
+    .search-help { font-size:.88rem; color:#d9efec; margin:12px 0 0; }
+    main { min-height:48vh; padding-top:36px; padding-bottom:70px; }
+    #status { margin:0 0 20px; font-weight:650; color:#385461; }
+    #results { list-style:none; padding:0; margin:0; }
+    .result { background:#fff; border:1px solid #d7e2e6; border-radius:13px; padding:22px 25px; margin-bottom:13px; box-shadow:0 3px 12px #0a39430b; }
+    .result h2 { font-size:1.19rem; margin:0 0 8px; line-height:1.4; }
+    .result a { color:#075d7a; text-underline-offset:3px; }
+    .result a:hover { color:#003e53; }
+    .result p { margin:0; color:#415862; overflow-wrap:anywhere; }
+    .source { margin-top:12px!important; font-size:.82rem; color:#56717a!important; }
+    mark { background:#fff0a1; color:#1b3036; border-radius:2px; }
+    .empty { padding:30px; background:#fff; border-radius:12px; border:1px solid #d7e2e6; }
+    .empty p { margin:6px 0 0; }
+    .more { margin-top:10px; background:#e1efef; color:#124651; padding:12px 22px; border:1px solid #aecbcf; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
+    footer { border-top:1px solid #d7e2e6; padding:22px 0; color:#4b6670; font-size:.9rem; }
+    :focus-visible { outline:3px solid #d79d00; outline-offset:3px; }
+    @media(max-width:520px) { .wrap { padding-inline:17px; } header { padding:42px 0 50px; } .search-row { flex-wrap:wrap; } #query { flex-basis:100%; } #submit { width:100%; } .result { padding:18px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+    @media(prefers-color-scheme:dark) {
+      :root { color-scheme:dark; background:#101c21; color:#e4eef0; }
+      header { background:linear-gradient(120deg,#10343b,#155451); }
+      .result,.empty { background:#1c2c32; border-color:#3b535c; }
+      .result p,#status,footer { color:#c4d6db; }
+      .result a { color:#94dcf2; }
+      .result a:hover { color:#d2f3ff; }
+      .source { color:#bdd0d6!important; }
+      footer { border-color:#3b535c; }
+      .more { background:#24464e; color:#e3f5f8; border-color:#48727b; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Hoppa till sökresultaten</a>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Umeå universitet · Hjälp för personal</p>
+      <h1>Canvas Guidesök</h1>
+      <p class="intro">Hitta instruktioner och svar i Canvas-guiderna. Sök direkt i innehållet och öppna originalguiden i Canvas.</p>
+      <form id="search-form" role="search" autocomplete="off">
+        <label for="query" style="display:block;font-weight:700;margin-bottom:9px">Vad vill du ha hjälp med?</label>
+        <div class="searchbox">
+          <div class="search-row">
+            <input id="query" type="search" placeholder="Exempel: kursvärdering, quiz, SpeedGrader" aria-autocomplete="list" aria-controls="suggestion-list" aria-expanded="false" autocomplete="off" spellcheck="false">
+            <button id="submit" type="submit">Sök guider</button>
+          </div>
+          <div id="suggestions" class="suggestions" hidden>
+            <p class="suggestion-heading" id="suggestion-label">Föreslagna sökningar</p>
+            <ul id="suggestion-list" role="listbox" aria-labelledby="suggestion-label"></ul>
+          </div>
+        </div>
+      </form>
+      <p class="search-help">Förslag visas när du skriver. Använd piltangenterna och Enter för att välja, eller Esc för att stänga.</p>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <p id="status" role="status" aria-live="polite">Skriv minst två tecken för att söka bland guiderna.</p>
+    <ol id="results" aria-label="Sökresultat"></ol>
+    <button id="more" class="more" type="button" hidden>Visa fler träffar</button>
+  </main>
+  <footer><div class="wrap">Canvas Guidesök är en fristående sökingång. Guiderna underhålls i Canvas vid Umeå universitet.</div></footer>
+  <script type="module">
+    const form = document.querySelector('#search-form');
+    const input = document.querySelector('#query');
+    const status = document.querySelector('#status');
+    const results = document.querySelector('#results');
+    const more = document.querySelector('#more');
+    const panel = document.querySelector('#suggestions');
+    const list = document.querySelector('#suggestion-list');
+    const canonicalCache = new Map();
+    let apiPromise, timer, serial = 0, suggestionSerial = 0;
+    let suggestions = [], active = -1, hits = [], displayed = 0;
+    const PAGE_SIZE = 15;
+
+    function pagefind() {
+      if (!apiPromise) apiPromise = import('./pagefind/pagefind.js').catch(e => { apiPromise = null; throw e; });
+      return apiPromise;
+    }
+
+    // Originaladressen finns i canonical-elementet i HTML-filerna från insamlaren.
+    async function originalUrl(pageUrl) {
+      const filename = new URL(pageUrl, location.origin).pathname.split('/').pop();
+      if (!filename || !filename.endsWith('.html')) return null;
+      if (!canonicalCache.has(filename)) {
+        canonicalCache.set(filename, (async () => {
+          const response = await fetch(new URL('./' + encodeURIComponent(decodeURIComponent(filename)), location.href));
+          if (!response.ok) return null;
+          const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const href = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
+          if (!href) return null;
+          const url = new URL(href);
+          return url.protocol === 'https:' && url.hostname === 'www.canvas.umu.se' &&
+            url.pathname.startsWith('/courses/35/pages/') ? url.href : null;
+        })().catch(() => null));
+      }
+      return canonicalCache.get(filename);
+    }
+
+    function snippet(raw) {
+      const p = document.createElement('p');
+      const doc = new DOMParser().parseFromString(raw || '', 'text/html');
+      function add(node, target) {
+        if (node.nodeType === Node.TEXT_NODE) target.append(document.createTextNode(node.textContent));
+        else if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName.toLowerCase() === 'mark') {
+            const mark = document.createElement('mark');
+            mark.textContent = node.textContent;
+            target.append(mark);
+          } else for (const child of node.childNodes) add(child, target);
+        }
+      }
+      for (const child of doc.body.childNodes) add(child, p);
+      return p;
+    }
+
+    function hideSuggestions() {
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+    }
+
+    function highlightSuggestion(index) {
+      active = index;
+      [...list.querySelectorAll('button')].forEach((button, i) => {
+        button.setAttribute('aria-selected', String(i === index));
+      });
+      if (index >= 0) input.setAttribute('aria-activedescendant', 'suggestion-' + index);
+      else input.removeAttribute('aria-activedescendant');
+    }
+
+    function selectSuggestion(value) {
+      input.value = value;
+      hideSuggestions();
+      submitSearch(value);
+      input.focus();
+    }
+
+    async function updateSuggestions(term) {
+      const ticket = ++suggestionSerial;
+      hideSuggestions();
+      if (term.trim().length < 2) return;
+      try {
+        const api = await pagefind();
+        const found = await api.search(term);
+        const data = await Promise.all(found.results.slice(0, 12).map(r => r.data()));
+        if (ticket !== suggestionSerial || input.value.trim() !== term.trim()) return;
+        const unique = new Set();
+        // Förslagen bygger på riktiga guidetitlar, inte på påhittade sökfraser.
+        suggestions = data.map(d => (d.meta?.title || '').replace(/ \| Canvas Guidesök$/, '').trim())
+          .filter(title => { const key = title.toLocaleLowerCase('sv'); if (!title || unique.has(key)) return false; unique.add(key); return true; })
+          .slice(0, 5);
+        list.replaceChildren();
+        for (const [i, title] of suggestions.entries()) {
+          const li = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.id = 'suggestion-' + i;
+          button.setAttribute('role', 'option');
+          button.setAttribute('aria-selected', 'false');
+          button.textContent = title;
+          button.addEventListener('mousedown', e => e.preventDefault());
+          button.addEventListener('click', () => selectSuggestion(title));
+          li.append(button); list.append(li);
+        }
+        panel.hidden = suggestions.length === 0;
+        input.setAttribute('aria-expanded', String(suggestions.length > 0));
+      } catch (error) { console.error('Sökförslag:', error); }
+    }
+
+    function renderCard(data, url) {
+      const li = document.createElement('li'); li.className = 'result';
+      const h2 = document.createElement('h2');
+      const title = (data.meta?.title || 'Canvas-guide').replace(/ \| Canvas Guidesök$/, '');
+      if (url) {
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = title; h2.append(a);
+      } else h2.textContent = title;
+      li.append(h2, snippet(data.excerpt));
+      const source = document.createElement('p'); source.className = 'source';
+      source.textContent = url ? 'Öppnas i Canvas i en ny flik' : 'Originaladressen kunde inte läsas';
+      li.append(source); return li;
+    }
+
+    async function showMore() {
+      const ticket = serial;
+      const from = displayed, to = Math.min(displayed + PAGE_SIZE, hits.length);
+      more.hidden = true;
+      const batch = await Promise.all(hits.slice(from, to).map(async r => {
+        const data = await r.data(); return { data, url: await originalUrl(data.url) };
+      }));
+      if (ticket !== serial || from !== displayed) return;
+      for (const item of batch) results.append(renderCard(item.data, item.url));
+      displayed = to;
+      more.hidden = displayed >= hits.length;
+    }
+
+    async function search(term) {
+      const ticket = ++serial;
+      results.replaceChildren(); more.hidden = true; hits = []; displayed = 0;
+      if (term.trim().length < 2) { status.textContent = 'Skriv minst två tecken för att söka bland guiderna.'; return; }
+      status.textContent = 'Söker bland guiderna…';
+      try {
+        const api = await pagefind();
+        const found = await api.search(term);
+        if (ticket !== serial) return;
+        hits = found.results;
+        status.textContent = `${hits.length} träffar för ”${term}”.`;
+        if (!hits.length) {
+          const div = document.createElement('li'); div.className = 'empty';
+          const strong = document.createElement('strong'); strong.textContent = 'Inga träffar hittades.';
+          const p = document.createElement('p'); p.textContent = 'Prova ett kortare sökord eller en annan formulering.';
+          div.append(strong, p); results.append(div); return;
+        }
+        await showMore();
+      } catch (error) {
+        if (ticket !== serial) return;
+        console.error(error);
+        status.textContent = 'Sökindexet kunde inte läsas. Kontrollera mappen pagefind och att webbplatsen öppnas via en webbserver.';
+      }
+    }
+
+    function submitSearch(term) {
+      clearTimeout(timer); ++suggestionSerial; hideSuggestions();
+      const url = new URL(location.href);
+      if (term.trim()) url.searchParams.set('q', term.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+      search(term.trim());
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer); ++suggestionSerial; hideSuggestions();
+      const term = input.value.trim();
+      // Debounce minskar arbete medan användaren skriver.
+      timer = setTimeout(() => { updateSuggestions(term); search(term); }, 300);
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { ++suggestionSerial; hideSuggestions(); return; }
+      if (panel.hidden || !suggestions.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); highlightSuggestion((active + 1) % suggestions.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); highlightSuggestion(active <= 0 ? suggestions.length - 1 : active - 1); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); selectSuggestion(suggestions[active]); }
+    });
+    input.addEventListener('blur', () => setTimeout(hideSuggestions, 150));
+    form.addEventListener('submit', e => { e.preventDefault(); submitSearch(input.value); });
+    more.addEventListener('click', showMore);
+    const initial = new URL(location.href).searchParams.get('q') || '';
+    if (initial) { input.value = initial; search(initial); }
+  </script>
+</body>
+</html>
